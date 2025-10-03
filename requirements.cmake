@@ -13,9 +13,11 @@ find_package(sensor_msgs REQUIRED)
 find_package(carla_msgs REQUIRED)
 list(APPEND CMAKE_MODULE_PATH "/usr/share/cmake/geographiclib/")
 find_package(GeographicLib REQUIRED)
-set(GeographicLib_TARGETS GeographicLib)
-if(DEFINED ${PROJECT})
-    target_link_libraries(${PROJECT} PRIVATE ${GeographicLib_TARGETS})
-    target_link_libraries(${PROJECT} PRIVATE ${GeographicLib_LIBRARIES})
-    target_include_directories(${PROJECT} PRIVATE ${GeographicLib_INCLUDE_DIRS})
-endif()
+
+# Create a dummy target so the macro can see it
+add_library(GeographicLibTarget INTERFACE)
+target_include_directories(GeographicLibTarget INTERFACE ${GeographicLib_INCLUDE_DIRS})
+target_link_libraries(GeographicLibTarget INTERFACE ${GeographicLib_LIBRARIES})
+
+# Export the name so the macro picks it up
+set(GeographicLib_TARGETS GeographicLibTarget)

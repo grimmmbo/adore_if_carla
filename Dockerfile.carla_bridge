@@ -1,4 +1,4 @@
-FROM carlasim/carla:0.10.0 AS carla
+FROM carlasim/carla:0.9.15 AS carla
 
 FROM ubuntu:22.04
 
